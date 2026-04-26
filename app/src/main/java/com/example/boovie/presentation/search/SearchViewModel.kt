@@ -26,6 +26,7 @@ class SearchViewModel @Inject constructor(
 
     private val _searchQuery = MutableStateFlow("")
 
+    val searchQuery = _searchQuery.asStateFlow()
     val uiState: StateFlow<SearchUiState> = _searchQuery
         .debounce(300)
         .flatMapLatest { query ->

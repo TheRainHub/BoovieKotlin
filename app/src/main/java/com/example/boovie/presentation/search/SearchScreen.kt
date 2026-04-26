@@ -38,7 +38,7 @@ fun SearchScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
-    val currentQuery = uiState.query
+    val currentQuery by viewModel.searchQuery.collectAsState()
 
     Scaffold(
         bottomBar = { BottomNavBar(navController = navController) },
@@ -106,7 +106,6 @@ fun SearchResultCard(book: Audiobook, onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Мини-обложка
         AsyncImage(
             model = book.coverPath,
             contentDescription = "Cover",
@@ -119,7 +118,6 @@ fun SearchResultCard(book: Audiobook, onClick: () -> Unit) {
 
         Spacer(modifier = Modifier.width(16.dp))
 
-        // Текст
         Column {
             Text(
                 text = book.title,
