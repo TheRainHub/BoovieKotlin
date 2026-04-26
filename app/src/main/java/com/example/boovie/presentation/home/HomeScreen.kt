@@ -38,6 +38,8 @@ import com.example.boovie.presentation.navigation.BottomNavBar
 import com.example.boovie.presentation.navigation.Screen
 import com.example.boovie.presentation.theme.*
 import com.example.boovie.presentation.util.formatDuration
+import coil.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -233,7 +235,7 @@ private fun HomeTopBar(onSearchClick: () -> Unit) {
                 .clickable(onClick = onSearchClick),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.Search, contentDescription = "Поиск",
+            Icon(Icons.Default.Search, contentDescription = "Search",
                 tint = Stone200, modifier = Modifier.size(16.dp))
         }
     }
@@ -432,12 +434,21 @@ private fun BookCoverSmall(coverPath: String?, modifier: Modifier = Modifier) {
             .background(Stone700),
         contentAlignment = Alignment.Center
     ) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.MenuBook,
-            contentDescription = null,
-            tint = Gold400,
-            modifier = Modifier.size(32.dp)
-        )
+        if (coverPath != null) {
+            AsyncImage(
+                model = coverPath,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                contentDescription = null,
+                tint = Gold400,
+                modifier = Modifier.size(32.dp)
+            )
+        }
     }
 }
 
