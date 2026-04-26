@@ -19,8 +19,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.boovie.presentation.theme.*
+
 private data class NavItem(
     val label: String,
     val icon: ImageVector,
@@ -61,8 +63,16 @@ fun BottomNavBar(
                 modifier = Modifier.weight(1f),
                 onClick = {
                     if (!isActive) {
-                        navController.navigate(item.route) {
-                            popUpTo(Screen.Home.route) { saveState = true }
+                        val destinationRoute = if (item.route == Screen.Player.route) {
+                            Screen.Player.createRoute(1L)
+                        } else {
+                            item.route
+                        }
+
+                        navController.navigate(destinationRoute) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
                             launchSingleTop = true
                             restoreState = true
                         }

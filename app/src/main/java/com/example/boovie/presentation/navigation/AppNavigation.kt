@@ -75,9 +75,10 @@ fun AppNavigation(
                 }
             )
         ) { backStackEntry ->
-            val id = backStackEntry.arguments?.getLong("audiobookId") ?: 0L
+            val audiobookId = backStackEntry.arguments?.getLong("audiobookId") ?: return@composable
+
             PlayerScreen(
-                audiobookId = id,
+                audiobookId = audiobookId,
                 onNavigateBack = { navController.popBackStack() },
                 navController = navController
             )
