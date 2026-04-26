@@ -55,12 +55,7 @@ fun AppNavigation(
         }
 
         composable(Screen.Search.route) {
-            SearchScreen(
-                onNavigateToPlayer = { id ->
-                    navController.navigate(Screen.Player.createRoute(id))
-                },
-                navController = navController
-            )
+            SearchScreen(navController = navController)
         }
 
         composable(Screen.Notes.route) {
