@@ -444,9 +444,11 @@ private fun BookCoverSmall(coverPath: String?, modifier: Modifier = Modifier) {
 @Composable
 private fun EmptyLibraryPlaceholder(onAddClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.padding(32.dp),
+        modifier = modifier.fillMaxSize(),
+
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+
+        verticalArrangement = Arrangement.Center
     ) {
         Icon(
             imageVector = Icons.Default.Headphones,
@@ -454,18 +456,36 @@ private fun EmptyLibraryPlaceholder(onAddClick: () -> Unit, modifier: Modifier =
             tint = Gold400.copy(alpha = 0.5f),
             modifier = Modifier.size(80.dp)
         )
-        Text("Library is empty",
-            style = MaterialTheme.typography.headlineSmall, color = Stone400)
-        Text("Press + for add new book",
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            text = "Library is empty",
+            style = MaterialTheme.typography.headlineSmall,
+            color = Stone400
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = "Press + for add new book",
             style = MaterialTheme.typography.bodyMedium,
-            color = Stone400.copy(alpha = 0.6f))
+            color = Stone400.copy(alpha = 0.6f)
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         OutlinedButton(
             onClick = onAddClick,
             border = androidx.compose.foundation.BorderStroke(1.dp, Gold400),
             shape = RoundedCornerShape(12.dp)
         ) {
-            Icon(Icons.Default.Add, contentDescription = null,
-                tint = Gold400, modifier = Modifier.size(16.dp))
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = null,
+                tint = Gold400,
+                modifier = Modifier.size(16.dp)
+            )
             Spacer(Modifier.width(8.dp))
             Text("Add Book", color = Gold400)
         }
