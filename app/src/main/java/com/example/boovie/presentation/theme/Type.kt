@@ -6,9 +6,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// ═══════════════════════════════════════════════════════
-//  Boowie Typography — системный шрифт, размеры по спеке
-// ═══════════════════════════════════════════════════════
 
 val BowieTypography = Typography(
     // Заголовки

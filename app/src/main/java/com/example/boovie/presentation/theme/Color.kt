@@ -2,12 +2,7 @@ package com.example.boovie.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ═══════════════════════════════════════════════════════
-//  Boowie — Fantasy Nature Color Palette
-//  Тёмная тема с тремя семействами: Stone, Gold, Ivy
-// ═══════════════════════════════════════════════════════
 
-// ── Stone (Камень) — основные поверхности ─────────────
 val Stone900 = Color(0xFF1C1A18)  // главный фон приложения (самый тёмный)
 val Stone800 = Color(0xFF2D2A26)  // фон карточек, поверхностей
 val Stone700 = Color(0xFF3E3A34)  // hover/pressed, разделители, track слайдера

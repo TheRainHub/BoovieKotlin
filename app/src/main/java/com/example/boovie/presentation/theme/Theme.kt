@@ -10,13 +10,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-// ═══════════════════════════════════════════════════════
-//  BowieTheme — тёмная тема Fantasy Nature
-//  darkColorScheme маппит наши цвета на роли Material3
-// ═══════════════════════════════════════════════════════
-
 private val BowieDarkColorScheme = darkColorScheme(
-    // Gold — основной акцент (кнопка Play, прогресс)
     primary = Gold400,
     onPrimary = Stone900,
     primaryContainer = Gold500,
@@ -61,7 +55,6 @@ private val BowieDarkColorScheme = darkColorScheme(
 fun BowieTheme(content: @Composable () -> Unit) {
     val colorScheme = BowieDarkColorScheme
 
-    // Красим системные бары в цвет фона
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
